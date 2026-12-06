@@ -86,7 +86,7 @@ function prevIndex() {
 
 playPauseBtn.addEventListener('click', () => {
     if (audio.paused) {
-        audio.play();
+        playTrack();
     } else {
         audio.pause();
     }
@@ -124,3 +124,92 @@ shuffleBtn.addEventListener('click', () => {
 });
 
 audio.addEventListener('ended', () => changeTrack(nextIndex()));
+
+// Progress bar
+audio.addEventListener('loadedmetadata', () => {
+    totalDuration.textContent = formatTime(audio.duration);
+});
+
+audio.addEventListener('timeupdate', () => {
+    currentTime.textContent = formatTime(audio.currentTime);
+    if (!isSeeking && audio.duration) {
+        seekSlider.value = (audio.currentTime / audio.duration) * 100;
+        seekSlider.setAttribute(
+            'aria-valuetext',
+            `${formatTime(audio.currentTime)} of ${formatTime(audio.duration)}`
+        );
+    }
+});
+
+seekSlider.addEventListener('pointerdown', () => { isSeeking = true; });
+seekSlider.addEventListener('pointerup', () => { isSeeking = false; });
+
+seekSlider.addEventListener('input', () => {
+    if (!audio.duration) return;
+    audio.currentTime = (seekSlider.value / 100) * audio.duration;
+    currentTime.textContent = formatTime(audio.currentTime);
+});
+
+// Favorite + share
+heartBtn.addEventListener('click', () => {
+    const liked = heartBtn.getAttribute('aria-pressed') !== 'true';
+    heartBtn.setAttribute('aria-pressed', String(liked));
+    heartBtn.classList.toggle('active', liked);
+});
+
+shareBtn.addEventListener('click', async () => {
+    const song = songs[currentIndex];
+    try {
+        if (navigator.share) {
+            await navigator.share({
+                title: song.name,
+                text: `Listening to ${song.name} by ${song.artist}`,
+                url: window.location.href
+            });
+        } else {
+            await navigator.clipboard.writeText(window.location.href);
+            setStatus('Link copied to clipboard.');
+        }
+    } catch (error) {
+        // The share sheet was closed; nothing to do
+    }
+});
+
+// Playlist
+function buildPlaylist() {
+    songs.forEach((song, index) => {
+        const item = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = `${song.name} - ${song.artist}`;
+        button.addEventListener('click', () => changeTrack(index));
+        item.appendChild(button);
+        playlist.appendChild(item);
+    });
+}
+
+function highlightPlaylist() {
+    playlist.querySelectorAll('button').forEach((button, index) => {
+        if (index === currentIndex) {
+            button.setAttribute('aria-current', 'true');
+        } else {
+            button.removeAttribute('aria-current');
+        }
+    });
+}
+
+listBtn.addEventListener('click', () => {
+    const isOpen = !playlist.hidden;
+    playlist.hidden = isOpen;
+    listBtn.setAttribute('aria-expanded', String(!isOpen));
+    listBtn.setAttribute('aria-label', isOpen ? 'Show playlist' : 'Hide playlist');
+});
+
+// Show error message
+audio.addEventListener('error', () => {
+    setStatus('Could not load this track. Check that the file exists in /music.');
+});
+
+// Start
+buildPlaylist();
+loadTrack(0);

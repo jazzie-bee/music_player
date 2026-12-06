@@ -3,7 +3,7 @@
 ======================================= */
 
 :root {
-    --bg-top: rgb(53 51 51);
+    --bg-top: rgb(59, 58, 58);
     --bg-bottom: rgb(34 33 33);
     --track: rgb(101 99 99);
     --text: rgb(254 235 240);
@@ -242,16 +242,13 @@ footer a {
     background: var(--accent);
     opacity: 0.8;
 
-    transition: all .2s ease-in-out;
+    transition: all .2s ease;
 }
 
 .share:hover,
 .heart:hover,
 .buttons button:hover {
-    opacity: 2;
-}
-
-.play-pause:hover {
+    opacity: 5;
     transform: scale(1.05);
 }
 

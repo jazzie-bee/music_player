@@ -38,25 +38,24 @@
 
             <div class="slider">
                 <div class="current-time">00:00</div>
-                <input type="range" min="0" max="100" step="0.1" value="0" class="seek-slider" onchange="seekTo()">
+                <input type="range" min="0" max="100" step="0.1" value="0" class="seek-slider">
                 <div class="total-duration">00:00</div>
             </div>
 
             <div class="buttons">
-                <button type="button" class="shuffle" aria-label="Shuffle" aria-pressed="false" onclick="shuffleTrack()">
+                <button type="button" class="shuffle" aria-label="Shuffle" aria-pressed="false">
                     <i class="fa-solid fa-shuffle fa-lg" aria-hidden="true"></i>
                 </button>
 
-                <button type="button" class="prev" aria-label="Previous track" onclick="prevTrack()">
+                <button type="button" class="prev" aria-label="Previous track">
                     <i class="fa-solid fa-backward fa-lg" aria-hidden="true"></i>
                 </button>
 
-                <button type="button" class="playpause" aria-label="Play track" onclick="playTrack()">
-                    <i class="fa-regular fa-circle-play fa-2x" onclick="changeIcon(this)" aria-hidden="true"></i>
-                    <!-- <i class="fa-regular fa-circle-pause"></i> -->
+                <button type="button" class="playpause" aria-label="Play track">
+                    <i class="fa-regular fa-circle-play fa-2x" aria-hidden="true"></i>
                 </button>
 
-                <button type="button" class="next" aria-label="Next track" onclick="nextTrack()">
+                <button type="button" class="next" aria-label="Next track" >
                     <i class="fa-solid fa-forward fa-lg" aria-hidden="true"></i>
                 </button>
 

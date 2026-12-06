@@ -235,7 +235,7 @@ footer a {
     width: 3.5rem;
 }
 
-.buttons .playpause {
+.buttons .play-pause {
     height: 5rem;
     width: 5rem;
 
@@ -251,7 +251,7 @@ footer a {
     opacity: 2;
 }
 
-.playpause:hover {
+.play-pause:hover {
     transform: scale(1.05);
 }
 

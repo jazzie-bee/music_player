@@ -3,26 +3,31 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://kit.fontawesome.com/9db0402647.js" crossorigin="anonymous"></script>
-    <title>Music Player</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <script src="data.js"></script>
+    <script src="https://kit.fontawesome.com/9db0402647.js" crossorigin="anonymous" defer></script>
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+    <title>Music Player</title>
 </head>
 
 <body>
     <main class="container">
-        <section id="player">
-            <audio src="" id="audio"></audio>
+        <section id="player" aria-label="Music player">
+            <audio id="audio" preload="metadata"></audio>
+
             <div class="header">
-                <div class="share">
-                    <i class="fa-solid fa-up-right-from-square"></i>
-                </div>
+                <button type="button" class="share" aria-label="Share this track">
+                    <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+                </button>
+
                 <h1 class="nowplaying">NOW PLAYING</h1>
-                <div class="heart">
-                    <i class="fa-solid fa-heart"></i>
-                </div>
+                <button type="button" class="heart" aria-label="Favorite this track">
+                    <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                </button>
             </div>
 
             <div class="details">
@@ -33,28 +38,35 @@
 
             <div class="slider">
                 <div class="current-time">00:00</div>
-                <input type="range" min="1" max="100" value="0" class="seek-slider" onchange="seekTo()">
+                <input type="range" min="0" max="100" step="0.1" value="0" class="seek-slider" onchange="seekTo()">
                 <div class="total-duration">00:00</div>
             </div>
 
             <div class="buttons">
-                <button class="shuffle" onclick="shuffleTrack()">
-                    <i class="fa-solid fa-shuffle fa-2x"></i>
+                <button type="button" class="shuffle" aria-label="Shuffle" aria-pressed="false" onclick="shuffleTrack()">
+                    <i class="fa-solid fa-shuffle fa-lg" aria-hidden="true"></i>
                 </button>
-                <button class="prev" onclick="prevTrack()">
-                    <i class="fa-solid fa-backward fa-2x"></i>
+
+                <button type="button" class="prev" aria-label="Previous track" onclick="prevTrack()">
+                    <i class="fa-solid fa-backward fa-lg" aria-hidden="true"></i>
                 </button>
-                <button class="playpause" onclick="playTrack()">
-                    <i class="fa-regular fa-circle-play fa-4x" onclick="changeIcon(this)"></i>
+
+                <button type="button" class="playpause" aria-label="Play track" onclick="playTrack()">
+                    <i class="fa-regular fa-circle-play fa-2x" onclick="changeIcon(this)" aria-hidden="true"></i>
                     <!-- <i class="fa-regular fa-circle-pause"></i> -->
                 </button>
-                <button class="next" onclick="nextTrack()">
-                    <i class="fa-solid fa-forward fa-2x"></i>
+
+                <button type="button" class="next" aria-label="Next track" onclick="nextTrack()">
+                    <i class="fa-solid fa-forward fa-lg" aria-hidden="true"></i>
                 </button>
-                <button class="list">
-                    <i class="fa-solid fa-list-ul fa-2x"></i>
+
+                <button type="button" class="list" aria-label="Show playlist" aria-expanded="false" aria-controls="playlist">
+                    <i class="fa-solid fa-list-ul fa-lg" aria-hidden="true"></i>
                 </button>
             </div>
+
+            <ol id="playlist" class="playlist" hidden></ol>
+            <p class="status" role="status"></p>
         </section>
     </main>
 

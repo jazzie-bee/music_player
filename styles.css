@@ -156,7 +156,7 @@ footer a {
 .seek-slider {
     height: 5px;
     width: 100%;
-    
+
     appearance: none;
     background: #656363;
     border-radius: 10px;
@@ -167,56 +167,100 @@ footer a {
 }
 
 .seek-slider::-webkit-slider-thumb {
-    background: #222121;
-    border-radius: 5px;
-    box-shadow: -200px 0 0 200px #FEEBF0;
-    height: 5px;
+    height: 0.278rem;
+    width: 0.056rem;
+
+    appearance: none;
+    background: var(--bg-bottom);
+    border-radius: 0.278rem;
+    box-shadow: -11rem 0 0 11rem var(--text);
+    
     -webkit-appearance: none;
-    width: 1px;
 }
 
 .seek-slider::-webkit-slider-thumb:hover {
-    box-shadow: -200px 0 0 200px #DE0742;
+    box-shadow: -11rem 0 0 11rem var(--accent);
+}
+
+.seek-slider::-moz-range-thumb {
+    height: 0.278rem;
+    width: 0.056rem;
+
+    background: transparent;
+    border: 0;
+}
+
+.seek-slider::-moz-range-progress {
+    height: 0.278rem;
+
+    background: var(--text);
 }
 
  /* || Buttons */
 
+.buttons {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin: 1.667rem 0;
+}
+
 .share,
-.heart {
-    background: #222121;
-    border-radius: 50%;
-    box-shadow: rgba(0, 0, 0, 0.1) 0px 9px 10px, rgba(0, 0, 0, 0.18) 0px 5px 3px;
-    color: black;
+.heart, 
+.buttons button {
+    align-items: center;
     justify-content: space-between;
-    opacity: 0.8;
     padding: 10px;
+    place-items: center;
+    
+    background: var(--bg-bottom);
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0rem 0.5rem 0.556rem var(--shadow-soft), 0rem 0.278rem 0.167rem var(--shadow-deep);
+    opacity: 0.8;
+
     transition: opacity .2s;
 }
 
-.playpause {
-    background: #de0742;
+.share,
+.heart {
+    height: 3rem;
+    width: 3rem;
+}
+
+.buttons button {
+    height: 3.5rem;
+    width: 3.5rem;
+}
+
+.buttons .playpause {
+    height: 5rem;
+    width: 5rem;
+
+    background: var(--accent);
     opacity: 0.8;
+
     transition: all .2s ease-in-out;
 }
 
-.heart:hover {
-    background: #de0742;
+.share:hover,
+.heart:hover,
+.buttons button:hover {
+    opacity: 2;
 }
 
 .playpause:hover {
-    color: #ffff;
-    opacity: 1.0;
     transform: scale(1.05);
 }
 
-.share:hover,
-.heart:hover {
-    opacity: 2.0;
+.heart:hover,
+.heart.active {
+    background: var(--accent);
 }
 
-.shuffle:hover,
-.prev:hover,
-.next:hover,
-.list:hover {
-    opacity: 2.0;
+.shuffle.active {
+    color: var(--accent);
+    opacity: 1;
 }

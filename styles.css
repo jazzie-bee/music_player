@@ -12,7 +12,9 @@
     --shadow-deep: rgb(0 0 0 / 0.22);
 }
 
-/* || General styling */
+/* ====================================
+|| General styling 
+======================================= */
 
 * {
     box-sizing: border-box;
@@ -22,20 +24,29 @@
 
 html, body {
    height: 100%;
-   /* font-family: 'Roboto', sans-serif;
-   font-weight: bold; */
 }
 
 body {
+    /* box model */
+    display: flex;
+    flex-direction: column;
+
+    /* typography */
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+
+    /* visual appearance */
     background: var(--bg-bottom);
     color: var(--text);
-    display: flex;
 }
 
 button {
-    color: inherit;
-    cursor: pointer;
     font: inherit;
+
+    color: inherit;
+    
+    /* misc */
+    cursor: pointer;
 }
 
 button:focus-visible, .seek-slider:focus-visible {
@@ -45,8 +56,17 @@ button:focus-visible, .seek-slider:focus-visible {
 
 
 footer {
-    background: var(--bg-bottom);
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+
+    background: var(--bg-bottom);
+}
+
+footer a {
+    color: var(--text);
 }
 
 /*==================
@@ -55,29 +75,38 @@ footer {
 
 .container {
     align-items: center;
-    background: linear-gradient(#353333, #222121);
     display: flex;
-    flex-wrap: wrap;
-    height: 100vh;
+    flex: 1;
     justify-content: center;
+    padding: 1rem;
     width: 100%;
+
+    background: linear-gradient(var(--bg-top), var(--bg-bottom));
 }
 
 #player {
-    background-color: #353333;
-    border: 1px solid transparent;
-    border-color: #222121;
-    border-radius: 5%;
-    box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px;
-    padding: 25px 35px;
+    max-width: 33.333rem;
+    padding: 1.5rem 2rem;
+    width: 100%;
+
     text-align: center;
-    width: 600px;
+
+    background-color: var(--bg-top);
+    border: 0.056rem solid var(--bg-bottom);
+    border-radius: 5%;
+    box-shadow: 0 1rem 2rem var(--shadow-soft), 0 1rem 0.667rem var(--shadow-deep);
 }
 
 .header {
+    align-items: center;
     display: flex;
+    gap: 1rem;
     justify-content: space-between;
     margin-bottom: 30px;
+}
+
+.nowplaying {
+    font-size: 1.5rem;
 }
 
 .details {
@@ -85,16 +114,20 @@ footer {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin: 10px;
-    padding: 10px;
+    margin: 0.5rem;
+    padding: 0.625rem;
 }
 
 .track-art {
+    height: 14rem;
+    margin: 1.6rem;
+    width: 14rem;
+
+    background-color: var(--bg-bottom);
+    background-position: center;
+    background-size: cover;
     border-radius: 50%;
-    box-shadow: rgba(0, 0, 0, 0.3) 0px 9px 14px, rgba(0, 0, 0, 0.22) 0px 7px 6px;
-    height: 250px;
-    margin: 25px;
-    width: 250px;
+    box-shadow: 0 0.5rem 0.778rem var(--shadow-soft), 0 0.389rem 0.333rem var(--shadow-deep);
 }
 
 .track-title {
@@ -105,13 +138,14 @@ footer {
     font-size: 1.5em;
 }
 
- /* || Seek slider */
+/* || Seek slider */
 
 .slider {
+    position: relative;
+    
     align-items: center;
     display: flex;
     justify-content: center;
-    position: relative;
 }
 
 .current-time,
@@ -120,14 +154,16 @@ footer {
 }
 
 .seek-slider {
+    height: 5px;
+    width: 100%;
+    
     appearance: none;
     background: #656363;
     border-radius: 10px;
+    
     cursor: pointer;
-    height: 5px;
     overflow: hidden;
     -webkit-appearance: none;
-    width: 100%;
 }
 
 .seek-slider::-webkit-slider-thumb {

@@ -1,8 +1,17 @@
 # Simple Music Player
-Simple music player UI to work on CSS layout and JavaScript.
-## Feature List
-* Music player UI including image and song details
-* Play/pause and previous/next button functionality
-* Progress bar
+A music player UI build to practice CSS layout and JavaScript.
 
-![Screenshot of music player.](https://github.com/jazzie-bee/music_player/assets/98238715/33b46e34-cf85-425a-bbbf-621aa3480328)
+## Feature List
+* Player UI with album art, track title, and artist
+* Play/pause, previous/next, shuffle, playlist, favorite and share buttons
+* Seekable progress bar with current time and duration
+* Keyboard accessible, with labeled controls and visible focus states
+* Responsive layout for phones and desktops
+
+## Built With
+HTML, CSS, vanilla JavaScript
+
+## Credits
+Images from [Unsplash](https://unsplash.com/). Music from [Pixabay](https://pixabay.com/)
+
+![Screenshot of music player.](https://i.ibb.co/j99Z7Y2t/music-player-project-page.png)
